@@ -1,0 +1,8 @@
+{
+  "name": "la-5k-training-planner",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  }
+}

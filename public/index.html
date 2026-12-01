@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Your run-walk and climbing plan for the March 6, 2027 LA 5K.">
+  <meta name="theme-color" content="#151c18">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Road to the LA 5K</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="planner.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="#top"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span> LA 5K <span>TRAINING PLANNER</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#plan">Training plan</a>
+        <a href="#guide">Run guide</a>
+      </nav>
+      <div class="account"><span class="private-label"><span data-icon="lock"></span> Private planner</span><a href="/signout-with-chatgpt?return_to=%2F" target="_top">Sign out</a></div>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-content">
+        <p class="hero-date"><span data-icon="calendar"></span> SATURDAY, MARCH 6, 2027</p>
+        <h1 id="title">Road to the <em>LA 5K</em></h1>
+        <p class="hero-meta"><span>3.1 miles</span><span>Dodger Stadium</span><span>8:00 a.m. PT</span></p>
+      </div>
+      <div class="countdown"><strong id="countdown"></strong><span id="countdown-label"></span></div>
+    </section>
+
+    <div class="dashboard" id="plan">
+      <section class="schedule" aria-labelledby="schedule-title">
+        <div class="section-top">
+          <div>
+            <h2 id="schedule-title">Training plan</h2>
+            <p id="week-summary"></p>
+          </div>
+          <button class="button climb-settings" type="button" id="climb-settings"><span data-icon="sliders"></span> Climbing days</button>
+        </div>
+        <div class="card schedule-card">
+          <div class="import-banner" id="import-banner" hidden>
+            <p>Found progress in this browser. Import it into your signed-in account before editing your plan.</p>
+            <button type="button" class="button" id="import-progress">Import progress</button>
+          </div>
+          <div class="week-top">
+            <div class="week-nav">
+              <button type="button" class="icon-button" id="previous-week" aria-label="Previous week"><span data-icon="left"></span></button>
+              <div class="week-heading"><h3 id="week-title"></h3><p id="week-range"></p></div>
+              <button type="button" class="icon-button" id="next-week" aria-label="Next week"><span data-icon="right"></span></button>
+            </div>
+            <button type="button" id="easier-week" class="button easy-button" aria-pressed="false"><span data-icon="feather"></span> Easier week</button>
+          </div>
+          <div class="week-info">
+            <p id="week-note"></p>
+            <div class="week-progress">
+              <p id="completion-count"></p>
+              <progress id="completion-bar" aria-labelledby="completion-count" max="5" value="0"></progress>
+            </div>
+          </div>
+          <p class="sr-only" id="schedule-instructions">Select a workout name for details and adjustments. Select its check box to mark it complete.</p>
+          <ul id="workouts" class="workouts" aria-describedby="schedule-instructions"></ul>
+          <div class="schedule-footer">
+            <button type="button" id="current-week" class="text-button" hidden>Back to this week</button>
+            <span id="storage-note" role="status">Loading your account plan…</span>
+            <button type="button" class="text-button" id="retry-sync" hidden>Retry</button>
+          </div>
+        </div>
+      </section>
+
+      <aside aria-label="Progress and running guide" class="sidebar">
+        <section class="card progression" aria-labelledby="progression-title">
+          <div class="panel-heading"><span class="panel-icon" data-icon="chart"></span><div><h2 id="progression-title">Weekly progression</h2><p>Planned run-walk miles</p></div></div>
+          <div class="mileage"><strong id="total-mileage"></strong><span>mi this week</span></div>
+          <div class="chart-area">
+            <div class="chart-scale" aria-hidden="true"><span>8</span><span>6</span><span>4</span><span>2</span><span>0</span></div>
+            <div class="chart-bars" id="weekly-chart" role="group" aria-label="Choose a week and view its planned run-walk mileage"></div>
+          </div>
+          <div class="chart-caption"><span id="chart-week"></span><span id="longest"></span></div>
+        </section>
+
+        <section class="card guide" id="guide" aria-labelledby="guide-title">
+          <div class="panel-heading"><span class="panel-icon" data-icon="compass"></span><div><h2 id="guide-title">Run guide</h2><p>Choose a setting for workout details.</p></div></div>
+          <div class="segmented" role="group" aria-label="Run setting">
+            <button type="button" data-terrain="outdoor" aria-pressed="true"><span data-icon="sun"></span> Outdoor</button>
+            <button type="button" data-terrain="treadmill" aria-pressed="false"><span data-icon="treadmill"></span> Treadmill</button>
+          </div>
+          <div id="terrain-guide" class="terrain-guide"></div>
+          <div class="guide-callout"><span data-icon="heart"></span><p>Keep a pace where you can talk in sentences. Start and finish each session with a few minutes of easy walking, within the planned distance.</p></div>
+        </section>
+
+        <section class="race-card" aria-labelledby="race-title">
+          <span class="panel-icon" data-icon="flag"></span>
+          <div><h2 id="race-title">Race day</h2><p>Saturday, March 6 · Dodger Stadium</p><a href="https://www.mccourtfoundation.org/event/la-5k/overview/" target="_blank" rel="noopener noreferrer">Official race details</a></div>
+        </section>
+      </aside>
+    </div>
+    <footer>
+      <p>Run-walk to the finish. Start with the fitness you have today.</p>
+      <p class="source-links"><a href="https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/5k-run/art-20050962" target="_blank" rel="noopener noreferrer">Mayo Clinic run-walk guide</a><a href="https://www.cdc.gov/physical-activity-basics/measuring/" target="_blank" rel="noopener noreferrer">CDC talk test</a></p>
+    </footer>
+  </main>
+
+  <dialog id="climb-dialog" aria-labelledby="climb-title">
+    <form id="climb-form">
+      <div class="dialog-heading"><h2 id="climb-title">Climbing days</h2><button type="button" class="icon-button" data-close aria-label="Close climbing settings"><span data-icon="close"></span></button></div>
+      <p>Choose two days. The plan will place your runs around them, with breaks between runs whenever possible.</p>
+      <fieldset>
+        <legend>Choose two days of the week</legend>
+        <div id="climb-days" class="day-options"></div>
+      </fieldset>
+      <p id="climb-count" role="status"></p>
+      <p class="fine-print">The first week starts Tuesday. Race week allows light climbing Monday through Thursday. Checkmarks follow workouts when their days move.</p>
+      <div class="dialog-actions"><button type="button" class="button" data-close>Cancel</button><button type="submit" class="button primary" id="save-climb">Save days</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="workout-dialog" aria-labelledby="workout-title">
+    <form id="workout-form">
+      <div class="dialog-heading"><div><p id="workout-date" class="dialog-date"></p><h2 id="workout-title"></h2></div><button type="button" class="icon-button" data-close aria-label="Close workout"><span data-icon="close"></span></button></div>
+      <div id="workout-details" class="workout-details"></div>
+      <fieldset id="adjust-fieldset">
+        <legend>Adjust this workout</legend>
+        <div id="workout-options" class="workout-options"></div>
+      </fieldset>
+      <div class="dialog-actions"><button type="button" class="button" data-close>Close</button><button type="submit" class="button primary" id="save-workout">Save workout</button></div>
+    </form>
+  </dialog>
+  <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+</body>
+</html>
